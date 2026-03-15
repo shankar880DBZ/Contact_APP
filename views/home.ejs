@@ -1,0 +1,105 @@
+<%- include("partials/header.ejs") -%>
+
+<div class="card shadow-sm">
+  <div class="card-header card-header-custom d-flex justify-content-between align-items-center">
+    <span>All Contacts</span>
+
+    <a href="/add-contact" class="btn btn-success btn-sm">
+      <i class="fa fa-plus"></i> Add New
+    </a>
+  </div>
+
+  <div class="card-body p-0">
+    <table class="table table-striped mb-4">
+      <thead class="table-light">
+        <tr>
+          <th>#</th>
+          <th>First Name</th>
+          <th>Last Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <% if (contacts && contacts.length > 0) { %>
+
+          <% contacts.forEach((contact) => { %>
+
+            <tr>
+              <td><%= counter++ %></td>
+              <td><%= contact.first_name %></td>
+              <td><%= contact.last_name %></td>
+              <td><%= contact.email %></td>
+              <td><%= contact.phone %></td>
+              <td>
+                <a href="/show-contact/<%= contact._id %>" class="action-btn btn-view">
+                  <i class="fa fa-eye"></i>
+                </a>
+
+                <a href="/update-contact/<%= contact._id %>" class="action-btn btn-edit">
+                  <i class="fa fa-pen"></i>
+                </a>
+
+                <a href="/delete-contact/<%= contact._id %>" class="action-btn btn-delete">
+                  <i class="fa fa-times"></i>
+                </a>
+              </td>
+            </tr>
+
+          <% }); %>
+
+        <% } else { %>
+
+          <tr>
+            <td colspan="6" class="text-center">No Contacts Found</td>
+          </tr>
+
+        <% } %>
+
+      </tbody>
+    </table>
+
+    <nav>
+      <ul class="pagination justify-content-center ">
+        <%
+        if(hasPrevPage){
+          var disableClass = ""
+        }else{
+          var disableClass = "disabled"
+        }
+          <!-- var disableClass = hasPrevPage ? "" : "disable"; -->
+
+        %>
+        <li class="page-item <%= disableClass %>">
+          <a class="page-link" href="/?page=<%= prevPage %>">Previous</a>
+        </li>
+        <% for(let i = 1; i <= totalPages ; i++){ 
+          let activeClass = currentPage == i ? "active":""
+          
+          %>
+          
+          <li class="page-item <%= activeClass %>"><a class="page-link" href="/?page=<%= i %>"><%= i %></a></li>
+        <% } %>
+
+        <%
+        if(hasNextPage){
+          var disableClass2 = ""
+        }else{
+          var disableClass2 = "disabled"
+        }
+          <!-- var disableClass = hasPrevPage ? "" : "disable"; -->
+
+        %>
+        
+        <li class="page-item <%= disableClass2 %> ">
+          <a class="page-link" href="/?page=<%= nextPage %>">Next</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<%- include("partials/footer.ejs") -%>

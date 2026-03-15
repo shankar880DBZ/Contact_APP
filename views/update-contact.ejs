@@ -1,0 +1,73 @@
+<%- include("partials/header.ejs") -%>
+
+<div class="form-container">
+  <div class="card shadow-sm">
+    <div class="card-header card-header-custom">Update Contact</div>
+
+    <div class="card-body">
+      <form action="/update-contact/<%= contact._id %>" method="POST">
+        <div class="row mb-3">
+          <label class="col-sm-3 col-form-label">First Name</label>
+          <div class="col-sm-9">
+            <input
+              type="text"
+              class="form-control"
+              name="first_name"
+              value="<%= contact.first_name %>" />
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="col-sm-3 col-form-label">Last Name</label>
+          <div class="col-sm-9">
+            <input
+              type="text"
+              class="form-control"
+              name="last_name"
+              value="<%= contact.last_name %>" />
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="col-sm-3 col-form-label">Email</label>
+          <div class="col-sm-9">
+            <input
+              type="email"
+              class="form-control"
+              name="email"
+              value="<%= contact.email %>" />
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="col-sm-3 col-form-label">Phone</label>
+          <div class="col-sm-9">
+            <input
+              type="text"
+              class="form-control"
+              name="phone"
+              value="<%= contact.phone %>" />
+          </div>
+        </div>
+
+        <div class="row mb-4">
+          <label class="col-sm-3 col-form-label">Address</label>
+          <div class="col-sm-9">
+            <textarea class="form-control" name="address" rows="3">
+<%= contact.address %></textarea
+            >
+          </div>
+        </div>
+
+        <hr />
+
+        <div class="text-center">
+          <button type="submit" class="btn btn-primary px-4">Save</button>
+          <a href="/" class="btn btn-outline-secondary px-4">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<%- include("partials/footer.ejs") -%>

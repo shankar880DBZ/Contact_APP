@@ -1,0 +1,63 @@
+*
+{
+  text-decoration: none;
+}
+a{
+  text-decoration: none;
+}
+body {
+  background: #f5f6f8;
+  text-decoration: none;
+}
+
+.header-title {
+  color: #ff5722;
+  font-weight: 600;
+  padding: 20px;
+}
+
+.card-header-custom {
+  background: #3f5d7d;
+  color: white;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.action-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-view {
+  border: 1px solid #17a2b8;
+  color: #17a2b8;
+}
+
+.btn-edit {
+  border: 1px solid #6c757d;
+  color: #6c757d;
+}
+
+.btn-delete {
+  border: 1px solid #dc3545;
+  color: #dc3545;
+}
+
+.btn-view:hover {
+  background: #17a2b8;
+  color: white;
+}
+
+.btn-edit:hover {
+  background: #6c757d;
+  color: white;
+}
+
+.btn-delete:hover {
+  background: #dc3545;
+  color: white;
+}

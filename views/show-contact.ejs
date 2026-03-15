@@ -1,0 +1,58 @@
+<%- include("partials/header.ejs") -%>
+
+<div class="details-container">
+
+<div class="card shadow-sm">
+
+<div class="card-header card-header-custom">
+Contact Details
+</div>
+
+<div class="card-body">
+
+<div class="row mb-3">
+<div class="col-sm-3 detail-label">First Name</div>
+<div class="col-sm-9 detail-value"><%= contact.first_name %></div>
+</div>
+
+<div class="row mb-3">
+<div class="col-sm-3 detail-label">Last Name</div>
+<div class="col-sm-9 detail-value"><%= contact.last_name %></div>
+</div>
+
+<div class="row mb-3">
+<div class="col-sm-3 detail-label">Email</div>
+<div class="col-sm-9 detail-value"><%= contact.email %></div>
+</div>
+
+<div class="row mb-3">
+<div class="col-sm-3 detail-label">Phone</div>
+<div class="col-sm-9 detail-value"><%= contact.phone %></div>
+</div>
+
+<div class="row mb-4">
+<div class="col-sm-3 detail-label">Address</div>
+<div class="col-sm-9 detail-value"><%= contact.address %></div>
+</div>
+
+<hr>
+
+<div class="text-center">
+
+<a href="/update-contact/<%= contact._id %>" class="btn btn-info text-white px-4">Edit</a>
+
+<a href="/delete-contact/<%= contact._id %>" class="btn btn-outline-danger px-4">Delete</a>
+
+<a href="/" class="btn btn-outline-secondary px-4">Cancel</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<%- include("partials/footer.ejs") -%>

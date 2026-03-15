@@ -1,0 +1,19 @@
+<%- include("partials/header.ejs") -%>
+
+<div class="card shadow-sm">
+  <div class="card-header card-header-custom d-flex justify-content-between align-items-center">
+    <span>500 Error</span>
+  </div>
+
+  <div class="card-body p-0">
+    <% if(message){ %>
+        <h1><%= message %></h1>
+
+    <% } else { %>
+        <h1>Internal Server Error</h1>
+    <% } %>
+
+  </div>
+</div>
+
+<%- include("partials/footer.ejs") -%>
